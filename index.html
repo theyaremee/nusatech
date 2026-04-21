@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NusaTech — Berita Teknologi & Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f2eb;
+  --ink:#1a1612;
+  --muted:#7a7368;
+  --line:#d8d2c8;
+  --accent:#c8402a;
+  --accent2:#2a6ec8;
+  --card:#fff;
+  --ad-bg:#faf8f4;
+  --ad-border:#c8c0b4;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Instrument Sans',sans-serif;
+  font-size:15px;line-height:1.65;
+}
+
+/* HEADER */
+.site-header{
+  background:var(--ink);
+  position:sticky;top:0;z-index:200;
+  border-bottom:3px solid var(--accent);
+}
+.header-top{
+  max-width:1240px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;
+}
+.logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.7rem;font-weight:800;
+  color:#fff;letter-spacing:-1px;text-decoration:none;
+}
+.logo em{color:var(--accent);font-style:normal;}
+.header-nav a{
+  color:#aaa;font-size:.82rem;font-weight:500;
+  text-decoration:none;margin-left:22px;
+  transition:color .15s;letter-spacing:.3px;
+}
+.header-nav a:hover{color:#fff}
+
+/* AD SLOT VISUAL */
+.ad-slot{
+  background:var(--ad-bg);
+  border:1.5px dashed var(--ad-border);
+  border-radius:6px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  gap:4px;padding:12px;
+  position:relative;overflow:hidden;
+  transition:border-color .2s;
+  min-height:90px;
+}
+.ad-slot:hover{border-color:var(--accent)}
+.ad-tag{
+  font-size:.62rem;text-transform:uppercase;
+  letter-spacing:1.5px;color:var(--ad-border);
+  font-weight:600;
+}
+.ad-size{font-size:.68rem;color:#bbb5a8;font-family:monospace}
+.ad-content{width:100%}
+
+/* TOP BANNER */
+.wrap-top-ad{
+  background:var(--ink);
+  padding:10px 0;
+}
+.top-ad-inner{max-width:1240px;margin:auto;padding:0 24px}
+.top-ad-inner .ad-slot{
+  min-height:90px;
+  background:rgba(255,255,255,.04);
+  border-color:#333;
+}
+.top-ad-inner .ad-tag{color:#555}
+.top-ad-inner .ad-size{color:#444}
+
+/* LAYOUT */
+.container{max-width:1240px;margin:auto;padding:0 24px}
+
+.main-wrap{
+  display:grid;
+  grid-template-columns:1fr 300px;
+  gap:36px;
+  padding:32px 0 48px;
+}
+
+/* HERO */
+.hero-block{
+  border-bottom:2px solid var(--ink);
+  padding-bottom:28px;margin-bottom:28px;
+}
+.hero-kicker{
+  display:inline-block;
+  background:var(--accent);color:#fff;
+  font-size:.68rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:3px 10px;margin-bottom:12px;
+}
+.hero-block h1{
+  font-family:'Syne',sans-serif;
+  font-size:2.6rem;font-weight:800;
+  line-height:1.1;letter-spacing:-1.5px;
+  margin-bottom:14px;
+}
+.hero-block .hero-lead{
+  color:var(--muted);font-size:.95rem;max-width:560px;
+}
+.hero-meta{
+  margin-top:16px;display:flex;gap:18px;
+  font-size:.78rem;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:14px;
+}
+.hero-meta strong{color:var(--ink)}
+
+/* DIVIDER LINE */
+.divider{
+  display:flex;align-items:center;gap:12px;
+  margin:24px 0 18px;
+}
+.divider-label{
+  font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:2px;
+  white-space:nowrap;color:var(--muted);
+}
+.divider-line{flex:1;height:1px;background:var(--line)}
+
+/* ARTICLE GRID */
+.article-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  margin-bottom:24px;
+}
+.article-card{
+  background:var(--card);
+  padding:20px;
+  transition:background .15s;
+  cursor:pointer;
+}
+.article-card:hover{background:#fffdf8}
+.card-cat{
+  font-size:.64rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--accent2);margin-bottom:7px;
+}
+.article-card h3{
+  font-family:'Syne',sans-serif;
+  font-size:1rem;font-weight:700;
+  line-height:1.3;margin-bottom:7px;
+  letter-spacing:-.3px;
+}
+.article-card p{font-size:.82rem;color:var(--muted)}
+.card-meta{font-size:.72rem;color:#b0a99e;margin-top:10px}
+
+/* INLINE AD */
+.ad-inline{margin:24px 0}
+.ad-inline .ad-slot{min-height:250px}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:24px}
+.sidebar-box{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:20px;
+}
+.sidebar-box h4{
+  font-size:.68rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:2px;
+  color:var(--muted);margin-bottom:14px;
+  padding-bottom:10px;border-bottom:2px solid var(--ink);
+}
+.sidebar-box .ad-slot{min-height:250px}
+.sidebar-sticky{position:sticky;top:72px}
+.sidebar-sticky .ad-slot{min-height:300px}
+
+/* TRENDING */
+.trend-item{
+  display:flex;gap:12px;padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.trend-item:last-child{border:none;padding-bottom:0}
+.trend-n{
+  font-family:'Syne',sans-serif;
+  font-size:1.6rem;font-weight:800;
+  color:var(--line);line-height:1;
+  min-width:30px;
+}
+.trend-item h5{font-size:.85rem;line-height:1.3;margin-bottom:3px}
+.trend-item span{font-size:.7rem;color:var(--muted)}
+
+/* FOOTER AD BAR */
+.footer-ad-bar{
+  background:var(--ink);
+  padding:16px 0;
+}
+.footer-ad-bar .ad-slot{
+  background:rgba(255,255,255,.04);
+  border-color:#333;min-height:90px;
+}
+.footer-ad-bar .ad-tag{color:#555}
+.footer-ad-bar .ad-size{color:#444}
+
+/* FOOTER */
+footer{
+  background:var(--ink);color:#555;
+  text-align:center;font-size:.8rem;
+  padding:20px;border-top:1px solid #222;
+}
+footer a{color:#555;text-decoration:none}
+footer a:hover{color:var(--accent)}
+
+/* TAGS CLOUD */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+.tag-chip{
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:4px 10px;border-radius:2px;
+  font-size:.72rem;font-weight:600;
+  color:var(--muted);cursor:pointer;
+  transition:all .15s;
+}
+.tag-chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* POPUP */
+#ad-popup{
+  display:none;position:fixed;inset:0;
+  background:rgba(26,22,18,.85);
+  z-index:9999;align-items:center;justify-content:center;
+}
+#ad-popup.show{display:flex}
+.popup-box{
+  background:var(--card);
+  border-top:4px solid var(--accent);
+  max-width:400px;width:90%;
+  padding:24px;position:relative;
+}
+.popup-close{
+  position:absolute;top:12px;right:14px;
+  background:none;border:none;cursor:pointer;
+  font-size:1.2rem;color:var(--muted);
+}
+.popup-close:hover{color:var(--ink)}
+.popup-label{
+  font-size:.65rem;text-transform:uppercase;
+  letter-spacing:2px;color:var(--muted);
+  margin-bottom:12px;font-weight:700;
+}
+
+@media(max-width:900px){
+  .main-wrap{grid-template-columns:1fr}
+  .article-grid{grid-template-columns:1fr}
+  .header-nav{display:none}
+  .hero-block h1{font-size:1.9rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-top">
+    <a class="logo" href="#">Nusa<em>Tech</em></a>
+    <nav class="header-nav">
+      <a href="#">Teknologi</a>
+      <a href="#">AI & Data</a>
+      <a href="#">Gadget</a>
+      <a href="#">Internet</a>
+      <a href="#">Tutorial</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ SLOT 1 — TOP LEADERBOARD ═══ -->
+<div class="wrap-top-ad">
+  <div class="top-ad-inner">
+    <div class="ad-slot" id="ad-slot-1">
+      <span class="ad-tag">Iklan #1 — Top Leaderboard</span>
+      <span class="ad-size">728×90 / Responsive</span>
+      <div class="ad-content" id="adc-1"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="main-wrap">
+
+    <!-- LEFT COLUMN -->
+    <main>
+
+      <!-- HERO -->
+      <div class="hero-block">
+        <span class="hero-kicker">Laporan Utama</span>
+        <h1>Era Baru AI: Mesin Berpikir Seperti Manusia di 2025</h1>
+        <p class="hero-lead">Model bahasa terbaru melampaui batas yang dulu hanya ada di film fiksi ilmiah. Bagaimana dampaknya terhadap karier, bisnis, dan kehidupan sehari-hari kita?</p>
+        <div class="hero-meta">
+          <span>📅 <strong>21 April 2025</strong></span>
+          <span>✍️ <strong>Redaksi NusaTech</strong></span>
+          <span>⏱ <strong>8 menit baca</strong></span>
+          <span>👁 <strong>34.2k</strong></span>
+        </div>
+      </div>
+
+      <!-- ═══ SLOT 2 — IN-CONTENT RECTANGLE ═══ -->
+      <div class="ad-inline">
+        <div class="ad-slot" id="ad-slot-2">
+          <span class="ad-tag">Iklan #2 — In-Content</span>
+          <span class="ad-size">300×250</span>
+          <div class="ad-content" id="adc-2"></div>
+        </div>
+      </div>
+
+      <!-- ARTICLES SET 1 -->
+      <div class="divider">
+        <span class="divider-label">Terbaru</span>
+        <div class="divider-line"></div>
+      </div>
+      <div class="article-grid">
+        <div class="article-card">
+          <div class="card-cat">Gadget</div>
+          <h3>5 Smartphone Terbaik Harga Menengah yang Rilis Bulan Ini</h3>
+          <p>Performa tinggi tak harus mahal. Ini pilihan terbaik untuk anggaran 3–5 juta rupiah.</p>
+          <div class="card-meta">18 Apr · 5 mnt</div>
+        </div>
+        <div class="article-card">
+          <div class="card-cat">Tutorial</div>
+          <h3>Cara Monetisasi Blog dengan Adsterra dan Monetag Secara Bersamaan</h3>
+          <p>Strategi multi-network yang terbukti meningkatkan RPM hingga 40% tanpa ganggu pengalaman pengguna.</p>
+          <div class="card-meta">17 Apr · 6 mnt</div>
+        </div>
+      </div>
+
+      <!-- ═══ SLOT 3 — IN-CONTENT BANNER ═══ -->
+      <div class="ad-inline" style="margin:0 0 24px">
+        <div class="ad-slot" id="ad-slot-3" style="min-height:90px">
+          <span class="ad-tag">Iklan #3 — Banner Strip</span>
+          <span class="ad-size">728×90 / Full Width</span>
+          <div class="ad-content" id="adc-3"></div>
+        </div>
+      </div>
+
+      <!-- ARTICLES SET 2 -->
+      <div class="article-grid">
+        <div class="article-card">
+          <div class="card-cat">AI & Data</div>
+          <h3>Kenapa Perusahaan Besar Berlomba Bangun AI Sendiri?</h3>
+          <p>Google, Meta, dan Apple kini punya model AI internal. Apa artinya bagi konsumen biasa?</p>
+          <div class="card-meta">15 Apr · 7 mnt</div>
+        </div>
+        <div class="article-card">
+          <div class="card-cat">Keamanan</div>
+          <h3>Waspada! Deepfake Suara Jadi Senjata Baru Penipuan Online</h3>
+          <p>Teknologi kloning suara kini bisa dipalsukan dalam hitungan detik. Begini cara mendeteksinya.</p>
+          <div class="card-meta">14 Apr · 4 mnt</div>
+        </div>
+      </div>
+
+      <!-- ═══ SLOT 4 — IN-CONTENT LARGE RECT ═══ -->
+      <div class="ad-inline">
+        <div class="ad-slot" id="ad-slot-4">
+          <span class="ad-tag">Iklan #4 — Large Rectangle</span>
+          <span class="ad-size">336×280</span>
+          <div class="ad-content" id="adc-4"></div>
+        </div>
+      </div>
+
+      <!-- ARTICLES SET 3 -->
+      <div class="divider">
+        <span class="divider-label">Populer</span>
+        <div class="divider-line"></div>
+      </div>
+      <div class="article-grid">
+        <div class="article-card">
+          <div class="card-cat">Internet</div>
+          <h3>Starlink vs Indihome: Mana yang Lebih Worth It di 2025?</h3>
+          <p>Tes kecepatan, latensi, harga, dan keandalan dari dua pilihan internet utama Indonesia.</p>
+          <div class="card-meta">12 Apr · 9 mnt</div>
+        </div>
+        <div class="article-card">
+          <div class="card-cat">Review</div>
+          <h3>MacBook Air M4: Tipis, Ringan, dan Mengejutkan Performanya</h3>
+          <p>Apple kembali menetapkan standar baru laptop ultraportable. Kami uji selama 2 minggu penuh.</p>
+          <div class="card-meta">10 Apr · 11 mnt</div>
+        </div>
+      </div>
+
+      <!-- ═══ SLOT 5 — NATIVE / SMART ═══ -->
+      <div class="ad-inline">
+        <div class="ad-slot" id="ad-slot-5" style="min-height:120px">
+          <span class="ad-tag">Iklan #5 — Native / Smart Banner</span>
+          <span class="ad-size">Adaptive · Cocok Monetag Popunder</span>
+          <div class="ad-content" id="adc-5"></div>
+        </div>
+      </div>
+
+      <!-- ARTICLES SET 4 -->
+      <div class="article-grid">
+        <div class="article-card">
+          <div class="card-cat">Bisnis Digital</div>
+          <h3>Dropshipping di 2025: Masih Menguntungkan atau Sudah Mati?</h3>
+          <p>Analisis tren, margin keuntungan, dan strategi yang masih bekerja di era persaingan ketat.</p>
+          <div class="card-meta">8 Apr · 6 mnt</div>
+        </div>
+        <div class="article-card">
+          <div class="card-cat">Aplikasi</div>
+          <h3>10 Aplikasi Produktivitas yang Wajib Ada di HP Android Kamu</h3>
+          <p>Dari manajemen tugas hingga AI writing assistant — ini deretan app yang mengubah cara kerja.</p>
+          <div class="card-meta">6 Apr · 5 mnt</div>
+        </div>
+      </div>
+
+      <!-- ═══ SLOT 6 — BOTTOM ARTIKEL ═══ -->
+      <div class="ad-inline">
+        <div class="ad-slot" id="ad-slot-6">
+          <span class="ad-tag">Iklan #6 — Bawah Konten</span>
+          <span class="ad-size">300×250 / 336×280</span>
+          <div class="ad-content" id="adc-6"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- ═══ SLOT 7 — SIDEBAR TOP ═══ -->
+      <div class="sidebar-box" style="padding:0;border:none">
+        <div class="ad-slot" id="ad-slot-7">
+          <span class="ad-tag">Iklan #7 — Sidebar Atas</span>
+          <span class="ad-size">300×250</span>
+          <div class="ad-content" id="adc-7"></div>
+        </div>
+      </div>
+
+      <!-- TRENDING -->
+      <div class="sidebar-box">
+        <h4>🔥 Trending</h4>
+        <div class="trend-item">
+          <div class="trend-n">01</div>
+          <div><h5>Era Baru AI: Mesin Berpikir Seperti Manusia</h5><span>34.2k views</span></div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-n">02</div>
+          <div><h5>Starlink vs Indihome 2025</h5><span>19.8k views</span></div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-n">03</div>
+          <div><h5>Monetisasi Blog Adsterra + Monetag</h5><span>15.1k views</span></div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-n">04</div>
+          <div><h5>MacBook Air M4 Review Lengkap</h5><span>12.4k views</span></div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-n">05</div>
+          <div><h5>Deepfake Suara & Cara Deteksinya</h5><span>9.7k views</span></div>
+        </div>
+      </div>
+
+      <!-- ═══ SLOT 8 — SIDEBAR TENGAH ═══ -->
+      <div class="sidebar-box" style="padding:0;border:none">
+        <div class="ad-slot" id="ad-slot-8">
+          <span class="ad-tag">Iklan #8 — Sidebar Tengah</span>
+          <span class="ad-size">300×250</span>
+          <div class="ad-content" id="adc-8"></div>
+        </div>
+      </div>
+
+      <!-- TAGS -->
+      <div class="sidebar-box">
+        <h4>🏷 Topik</h4>
+        <div class="tag-cloud">
+          <span class="tag-chip">AI</span>
+          <span class="tag-chip">Gadget</span>
+          <span class="tag-chip">Tutorial</span>
+          <span class="tag-chip">Android</span>
+          <span class="tag-chip">iOS</span>
+          <span class="tag-chip">Monetisasi</span>
+          <span class="tag-chip">Internet</span>
+          <span class="tag-chip">Keamanan</span>
+          <span class="tag-chip">Review</span>
+          <span class="tag-chip">Startup</span>
+        </div>
+      </div>
+
+      <!-- ═══ SLOT 9 — SIDEBAR STICKY ═══ -->
+      <div class="sidebar-sticky">
+        <div class="ad-slot" id="ad-slot-9">
+          <span class="ad-tag">Iklan #9 — Sidebar Sticky</span>
+          <span class="ad-size">300×600 / Half Page</span>
+          <div class="ad-content" id="adc-9"></div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- ═══ SLOT 10 — FOOTER LEADERBOARD ═══ -->
+<div class="footer-ad-bar">
+  <div class="container">
+    <div class="ad-slot" id="ad-slot-10">
+      <span class="ad-tag">Iklan #10 — Footer Leaderboard</span>
+      <span class="ad-size">728×90 / Responsive</span>
+      <div class="ad-content" id="adc-10"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 NusaTech · <a href="#">Privasi</a> · <a href="#">Hubungi Kami</a> · <a href="admin.html">⚙ Panel Admin</a></p>
+</footer>
+
+<!-- POPUP AD -->
+<div id="ad-popup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="document.getElementById('ad-popup').classList.remove('show')">✕</button>
+    <div class="popup-label">Advertisement</div>
+    <div id="adc-popup"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var cfg = {};
+  try{ cfg = JSON.parse(localStorage.getItem('nt_adcfg')||'{}'); }catch(e){}
+
+  function injectAd(slotNum){
+    var s = cfg['s'+slotNum];
+    if(!s || !s.on || !s.code) return;
+    var el = document.getElementById('adc-'+slotNum);
+    if(!el) return;
+    el.innerHTML = s.code;
+    el.querySelectorAll('script').forEach(function(sc){
+      var ns = document.createElement('script');
+      if(sc.src) ns.src = sc.src;
+      else ns.textContent = sc.textContent;
+      ns.async = true;
+      sc.parentNode.replaceChild(ns, sc);
+    });
+  }
+
+  for(var i=1;i<=10;i++) injectAd(i);
+
+  // Popup
+  if(cfg.popup && cfg.popup.on && cfg.popup.code){
+    var pel = document.getElementById('adc-popup');
+    if(pel){ pel.innerHTML = cfg.popup.code; }
+    setTimeout(function(){
+      document.getElementById('ad-popup').classList.add('show');
+    }, cfg.popup.delay||3000);
+  }
+})();
+</script>
+</body>
+</html>
